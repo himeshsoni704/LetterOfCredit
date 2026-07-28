@@ -1,0 +1,7 @@
+Extract all key fields from this Bill of Lading (B/L) document.
+
+For each field provide: value, confidence (0-1), snippet (source text), page number.
+
+Fields: bl_number, shipment_date, on_board_date, port_of_loading, port_of_discharge, shipper, consignee, notify_party, vessel_name, container_numbers, quantity, goods_description.
+
+Use ISO date format where possible.

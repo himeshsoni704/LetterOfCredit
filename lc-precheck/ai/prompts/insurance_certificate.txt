@@ -1,0 +1,5 @@
+Extract all key fields from this Insurance Certificate/Policy document.
+
+For each field provide: value, confidence (0-1), snippet (source text), page number.
+
+Fields: policy_number, insured_amount, currency, insured_party, coverage_type, issue_date.

@@ -1,0 +1,17 @@
+# Sample LC eval cases — add real anonymized documents here
+# Each case: input file + expected field values for regression testing
+
+cases:
+  - name: swift_mt700_aluminium_foil
+    description: SWIFT MT700 LC for aluminium household foil, USD 70100
+    document_type: lc
+    expected:
+      lc_reference_number: ILC00021891HOTR
+      currency: USD
+      amount: "70100"
+      beneficiary: ZHEJIANG YOUFENG NEW MATERIAL CO., LTD.
+      applicant: TESCO INDUSTRIES L.L.C
+      port_of_loading: SHANGHAI SEAPORT, P.R. OF CHINA
+      port_of_discharge: JEBEL ALI PORT, DUBAI, U.A.E.
+      latest_shipment_date: "2025 Oct 31"
+      expiry_date: "2025 Nov 15"

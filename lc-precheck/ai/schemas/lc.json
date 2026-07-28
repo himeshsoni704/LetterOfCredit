@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "lc_reference_number": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "beneficiary": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "applicant": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "currency": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "amount": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "issue_date": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "expiry_date": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "latest_shipment_date": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "port_of_loading": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "port_of_discharge": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "required_documents": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "goods_description": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "partial_shipments": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "transhipment": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] },
+    "amount_tolerance": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } }, "required": ["value", "confidence"] }
+  }
+}

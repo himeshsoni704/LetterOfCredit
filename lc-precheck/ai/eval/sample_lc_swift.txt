@@ -1,0 +1,45 @@
+Report Header
+Application Alliance Message Management
+Report type Message File - Message Details Report
+Message Text
+Block 4
+F20: Documentary Credit Number
+ILC00021891HOTR
+F31C: Date of Issue
+250926 2025 Sep 26
+F31D: Date and Place of Expiry
+Date: 251115 2025 Nov 15
+Place: P.R. OF CHINA
+F50: Applicant
+TESCO INDUSTRIES L.L.C
+P.O.BOX :6720
+SHARJAH, U.A.E.
+F59: Beneficiary
+Name and Address:
+ZHEJIANG YOUFENG NEW MATERIAL CO., LTD.
+F32B: Currency Code, Amount
+Currency: USD US DOLLAR
+Amount: 70100,00
+F39A: Percentage Credit Amount Tolerance
+Tolerance 1: 10/
+Tolerance 2: 10
+F43P: Partial Shipments
+NOT ALLOWED
+F43T: Transhipment
+NOT ALLOWED
+F44E: Port of Loading/Airport of Departure
+SHANGHAI SEAPORT, P.R. OF CHINA
+F44F: Port of Discharge/Airport of Destination
+JEBEL ALI PORT, DUBAI, U.A.E.
+F44C: Latest Date of Shipment
+251031 2025 Oct 31
+F45A: Description of Goods and/or Services
+ALUMINIUM HOUSEHOLD FOIL
+F46A: Documents Required
+1. MANUALLY SIGNED INVOICES IN ONE ORIGINAL PLUS THREE COPIES
+2. FULL SET OF CLEAN SHIPPED ON BOARD PORT-TO-PORT BILLS OF LADING
+3. CERTIFICATE ISSUED BY THE CARRIER
+4. CERTIFICATE OF ORIGIN
+5. BENEFICIARY'S PACKING LIST IN ONE ORIGINAL PLUS THREE COPIES
+6. CERTIFICATE OF WEIGHT IN ONE ORIGINAL PLUS THREE COPIES
+7. INSURANCE POLICY IN ORIGINAL(S)

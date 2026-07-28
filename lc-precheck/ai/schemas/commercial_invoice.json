@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "invoice_number": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "invoice_date": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "seller": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "buyer": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "amount": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "currency": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "quantity": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "unit": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "goods_description": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "port_of_loading": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } },
+    "port_of_discharge": { "type": "object", "properties": { "value": { "type": "string" }, "confidence": { "type": "number" }, "snippet": { "type": "string" }, "page": { "type": "integer" } } }
+  }
+}

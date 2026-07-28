@@ -1,0 +1,26 @@
+Extract all key fields from this Letter of Credit (LC) document. This may be a SWIFT MT700 message, a bank-issued LC PDF, or a scanned document.
+
+For each field, provide:
+- value: the extracted value as a string
+- confidence: 0.0 to 1.0 based on clarity of the source text
+- snippet: the exact source text where you found this value (max 200 chars)
+- page: page number (1-indexed)
+
+Required fields:
+- lc_reference_number (F20 / Documentary Credit Number)
+- beneficiary (F59)
+- applicant (F50)
+- currency (F32B)
+- amount (F32B, numeric only)
+- issue_date (F31C, ISO format YYYY-MM-DD preferred)
+- expiry_date (F31D)
+- latest_shipment_date (F44C)
+- port_of_loading (F44E)
+- port_of_discharge (F44F)
+- required_documents (F46A, summarize as comma-separated list of document types)
+- goods_description (F45A, first line or summary)
+- partial_shipments (F43P: ALLOWED or NOT ALLOWED)
+- transhipment (F43T)
+- amount_tolerance (F39A, e.g. "10/10")
+
+Use the extract_fields tool. Do not infer values not present in the document.

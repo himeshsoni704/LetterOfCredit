@@ -1,0 +1,38 @@
+# Environment & secret files
+.env
+.env*.local
+*.env
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+ENV/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Database & local storage
+*.db
+*.sqlite
+*.sqlite3
+lc_precheck.db
+
+# OS & IDE metadata
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,7 @@
+Extract all key fields from this Commercial Invoice document.
+
+For each field provide: value, confidence (0-1), snippet (source text), page number.
+
+Fields: invoice_number, invoice_date, seller, buyer, amount, currency, quantity, unit, goods_description, port_of_loading, port_of_discharge.
+
+Use ISO date format where possible. Amount should be numeric string without currency symbol.
