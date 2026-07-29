@@ -84,6 +84,37 @@ export default function ReportPage() {
         <ScoreCard label="Minor issues" value={String(report.minor_discrepancies)} className="text-amber-600" />
       </div>
 
+      {report.excluded_documents && report.excluded_documents.length > 0 && (
+        <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50/50 p-5">
+          <div className="flex gap-2">
+            <span className="inline-block rounded-full bg-amber-100 p-1 text-amber-800 self-start">
+              ⚠️
+            </span>
+            <div>
+              <h3 className="font-semibold text-amber-900 text-sm">
+                Unverified Supporting Documents Excluded from Score ({report.excluded_documents.length})
+              </h3>
+              <p className="text-xs text-amber-700 mt-1">
+                The compliance engine did not evaluate the following documents because their document types were not verified. You can verify them on the document review page to include them.
+              </p>
+              <ul className="mt-3 space-y-1.5 text-xs text-slate-700 list-disc list-inside">
+                {report.excluded_documents.map((doc) => (
+                  <li key={doc.id} className="font-medium">
+                    {doc.file_name} <span className="text-slate-400 font-normal">({doc.document_type.replace(/_/g, " ")})</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/transactions/${id}/review-documents`}
+                className="mt-3 inline-block text-xs font-semibold text-brand-600 hover:text-brand-700"
+              >
+                Go to review documents page &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="mt-8">
         <ReportTable results={report.validation_results} />
       </div>

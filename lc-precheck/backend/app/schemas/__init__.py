@@ -146,6 +146,9 @@ class DocumentResponse(BaseModel):
     uploaded_by: UUID
     uploaded_at: datetime
     ocr_status: str
+    verification_status: str = "verified"
+    classification_confidence: float | None = None
+    classification_source: str = "manual"
 
 
 # --- Extracted Fields ---
@@ -208,6 +211,7 @@ class ComplianceReportResponse(BaseModel):
     generated_at: datetime
     pdf_url: str | None
     validation_results: list[ValidationResultResponse] = Field(default_factory=list)
+    excluded_documents: list[dict] = Field(default_factory=list)
 
 
 class ExtractionStatusResponse(BaseModel):

@@ -127,6 +127,16 @@ class ExtractionService:
         file_name: str = "document.pdf",
     ) -> list[dict[str, Any]]:
         """Extract structured fields from a document. Returns list of field dicts."""
+        # Fast path for plain text / SWIFT LC files
+        try:
+            raw_decoded = file_bytes.decode("utf-8", errors="ignore")
+            if "F20:" in raw_decoded or "Documentary Credit" in raw_decoded:
+                parsed = self._parse_swift_lc_text(raw_decoded)
+                if parsed:
+                    return parsed
+        except Exception:
+            pass
+
         text_content, tesseract_confidence = self._run_tesseract(file_bytes)
 
         if tesseract_confidence >= settings.extraction_confidence_threshold and document_type != "lc":

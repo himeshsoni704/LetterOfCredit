@@ -39,6 +39,9 @@ export interface Document {
   uploaded_by: string;
   uploaded_at: string;
   ocr_status: "pending" | "processing" | "done" | "failed";
+  verification_status?: "verified" | "unverified" | "human_confirmed";
+  classification_confidence?: number | null;
+  classification_source?: "heuristic" | "llm" | "lookup_agent" | "manual";
 }
 
 export interface ExtractedField {
@@ -79,6 +82,7 @@ export interface ComplianceReport {
   generated_at: string;
   pdf_url: string | null;
   validation_results: ValidationResult[];
+  excluded_documents?: { id: string; file_name: string; document_type: string; reason: string }[];
 }
 
 class ApiClient {
@@ -138,6 +142,23 @@ class ApiClient {
     return this.request<Document>(`/transactions/${transactionId}/documents`, {
       method: "POST",
       body: form,
+    });
+  }
+
+  uploadBatch(transactionId: string, files: File[]) {
+    const form = new FormData();
+    files.forEach((file) => {
+      form.append("files", file);
+    });
+    return this.request<Document[]>(`/transactions/${transactionId}/documents/batch`, {
+      method: "POST",
+      body: form,
+    });
+  }
+
+  confirmType(transactionId: string, documentId: string) {
+    return this.request<Document>(`/transactions/${transactionId}/documents/${documentId}/confirm-type`, {
+      method: "POST",
     });
   }
 

@@ -7,6 +7,7 @@ from app.api.documents import router as documents_router
 from app.api.extraction import router as extraction_router
 from app.api.transactions import router as auth_router, transactions_router
 from app.api.validation import router as validation_router
+from app.api.batch_upload import router as batch_upload_router
 from app.core.config import get_settings
 from app.core.database import engine, Base
 
@@ -38,6 +39,7 @@ app.add_middleware(
 app.include_router(auth_router, prefix=settings.api_v1_prefix)
 app.include_router(transactions_router, prefix=settings.api_v1_prefix)
 app.include_router(documents_router, prefix=settings.api_v1_prefix)
+app.include_router(batch_upload_router, prefix=settings.api_v1_prefix)
 app.include_router(extraction_router, prefix=settings.api_v1_prefix)
 app.include_router(validation_router, prefix=settings.api_v1_prefix)
 

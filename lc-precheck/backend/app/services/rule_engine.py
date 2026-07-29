@@ -98,8 +98,14 @@ def normalize_amount(value: str | float | None) -> float | None:
         return None
     if isinstance(value, (int, float)):
         return float(value)
-    cleaned = re.sub(r"[^\d.,]", "", str(value))
-    cleaned = cleaned.replace(",", "")
+    val_str = str(value).strip()
+    if re.search(r",\d{2}$", val_str):
+        # European format e.g. "70100,00" or "70.100,00"
+        val_str = val_str.replace(".", "").replace(",", ".")
+    else:
+        # Standard format e.g. "70,100.00" or "70100"
+        val_str = val_str.replace(",", "")
+    cleaned = re.sub(r"[^\d.]", "", val_str)
     try:
         return float(cleaned)
     except ValueError:

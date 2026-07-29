@@ -48,7 +48,17 @@ async def run_validation(
     )
 
     doc_data_list = []
+    excluded_docs = []
     for doc in documents:
+        # Hard rule: unverified docs are excluded from compliance scoring
+        if doc.verification_status == "unverified":
+            excluded_docs.append({
+                "id": str(doc.id),
+                "file_name": doc.file_name,
+                "document_type": doc.document_type,
+                "reason": "unverified_type",
+            })
+            continue
         fields = {}
         for f in doc.extracted_fields:
             fields[f.field_name] = f.corrected_value or f.field_value or ""
@@ -121,6 +131,7 @@ async def run_validation(
     )
     db.add(report)
     tx.status = "completed"
+    await db.flush()  # populate report.id / report.generated_at before log_audit uses them
 
     await log_audit(
         db,
@@ -131,6 +142,8 @@ async def run_validation(
         transaction_id=transaction_id,
         after_value=score_data,
     )
+    await db.commit()
+    await db.refresh(report)
 
     return ComplianceReportResponse(
         id=report.id,
@@ -144,6 +157,7 @@ async def run_validation(
         generated_at=report.generated_at,
         pdf_url=report.pdf_url,
         validation_results=validation_responses,
+        excluded_documents=excluded_docs,
     )
 
 
@@ -189,6 +203,21 @@ async def get_report(
             )
         )
 
+    # Load documents of this transaction to find excluded ones
+    docs_result = await db.execute(
+        select(LCDocument).where(LCDocument.transaction_id == transaction_id)
+    )
+    excluded_docs = [
+        {
+            "id": str(doc.id),
+            "file_name": doc.file_name,
+            "document_type": doc.document_type,
+            "reason": "unverified_type",
+        }
+        for doc in docs_result.scalars().all()
+        if doc.verification_status == "unverified"
+    ]
+
     return ComplianceReportResponse(
         id=report.id,
         transaction_id=report.transaction_id,
@@ -201,6 +230,7 @@ async def get_report(
         generated_at=report.generated_at,
         pdf_url=report.pdf_url,
         validation_results=validation_results,
+        excluded_documents=excluded_docs,
     )
 
 

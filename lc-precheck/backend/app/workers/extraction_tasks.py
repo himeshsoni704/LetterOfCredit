@@ -70,11 +70,7 @@ async def _sync_tx_from_fields(db: AsyncSession, tx: LCTransaction, fields: list
     tx.currency = field_map.get("currency") or tx.currency
     if field_map.get("amount"):
         tx.amount = normalize_amount(field_map["amount"]) or tx.amount
-    if field_map.get("amount_tolerance"):
-        try:
-            tx.amount_tolerance = float(str(field_map["amount_tolerance"]))
-        except ValueError:
-            pass
+
     tx.issue_date = parse_date(field_map.get("issue_date")) or tx.issue_date
     tx.expiry_date = parse_date(field_map.get("expiry_date")) or tx.expiry_date
     tx.latest_shipment_date = parse_date(field_map.get("latest_shipment_date")) or tx.latest_shipment_date

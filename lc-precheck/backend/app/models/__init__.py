@@ -131,6 +131,10 @@ class LCDocument(Base):
     uploaded_by: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     ocr_status: Mapped[str] = mapped_column(String(50), default=OCRStatus.pending.value)
+    # Classification & verification tracking
+    verification_status: Mapped[str] = mapped_column(String(30), default="verified")
+    classification_confidence: Mapped[float | None] = mapped_column(Float)
+    classification_source: Mapped[str] = mapped_column(String(30), default="manual")
 
     transaction: Mapped["LCTransaction"] = relationship(back_populates="documents")
     extracted_fields: Mapped[list["ExtractedField"]] = relationship(back_populates="document")

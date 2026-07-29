@@ -51,6 +51,7 @@ async def upload_document(
         transaction_id=tx.id,
         after_value={"document_type": document_type.value, "file_name": doc.file_name},
     )
+    await db.commit()
 
     # Trigger async extraction
     await run_extraction(doc.id)
